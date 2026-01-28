@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Pemantauan Nasional Kementerian - Koperasi Desa Merah Putih</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#DC2626", // Merah Putih - Patriotic Red
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+
+        .sidebar-item-active {
+            background-color: rgb(254 242 242);
+            color: #DC2626;
+            border-right: 4px solid #DC2626;
+        }
+
+        .dark .sidebar-item-active {
+            background-color: rgb(127 29 29 / 0.2);
+            border-right-color: #DC2626;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-background-light dark:bg-background-dark flex items-center justify-center z-50 transition-opacity duration-300">
+        <div class="text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-white dark:bg-slate-800 shadow-xl shadow-red-100 dark:shadow-none mb-6">
+                <div class="relative w-12 h-12">
+                    <div class="absolute inset-0 bg-primary rounded-lg rotate-45 opacity-20 animate-pulse"></div>
+                    <div class="absolute inset-2 bg-primary rounded-md flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    </div>
+                </div>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Memuat...</h2>
+            <p class="text-slate-500 dark:text-slate-400">Mohon tunggu sebentar</p>
+        </div>
+    </div>
+    <div class="flex">
+        <aside
+            class="w-64 h-screen sticky top-0 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 flex flex-col">
+            <div class="p-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold">
+                        MP</div>
+                    <div>
+                        <h1 class="font-bold text-sm leading-tight">Pemantauan Nasional Kementerian</h1>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Koperasi Desa Merah Putih</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 space-y-1">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors sidebar-item-active"
+                    href="/kementrian/index.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="text-sm font-medium">Ringkasan Nasional</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+                    href="/kementrian/koperasi.html">
+                    <span class="material-symbols-outlined">groups</span>
+                    <span class="text-sm font-medium">Koperasi Aktif</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+                    href="/kementrian/log_audit.html">
+                    <span class="material-symbols-outlined">history_edu</span>
+                    <span class="text-sm font-medium">Log Audit</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+                    href="/kementrian/pengaturan.html">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-sm font-medium">Pengaturan Program</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-200 dark:border-slate-700">
+                <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-700/50 rounded-xl group cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-600/50 transition-colors" onclick="window.location.href='/profile.html'">
+                    <img alt="Admin user avatar" class="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwqOqFiqVkMAtPChePqNUayoZeG-r_FZy-2oPr8BguJENPMmahLNDi4CmduxVmEkhmYR0vMSBw1byXmRErSLoCJ6vLfo_xdA4gy4io0_yidDgpVWT0bMDh1YY_JIJVopR9Lxz1lSu_TR3zaSO83XWLnqXbW0Bgf8HuKsUQHuy6PV-Jg2K5c7mqdYoVohIkSGuHDF0r4Fu_pfxjZiflCItYiOMJ8rnEZpFwA4x01s2jjWXTkDfts1UVV_Wc9aQ5SXVAe-54yLzFyxM" />
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-semibold truncate">Haryono Sudirman</p>
+                        <p class="text-[10px] text-slate-500 truncate">National Auditor</p>
+                    </div>
+                    <button class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-500/50 transition-colors opacity-0 group-hover:opacity-100" onclick="event.stopPropagation(); if(confirm('Apakah Anda yakin ingin logout?')) { window.location.href='/index.html'; }" title="Logout">
+                        <span class="material-symbols-outlined text-lg text-slate-500 dark:text-slate-400">logout</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <main class="flex-1 p-8 overflow-y-auto">
+            <header class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold">Dasbor Distribusi Nasional</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Pemantauan real-time di 34 provinsi</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                        <input
+                            class="pl-10 pr-4 py-2 bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary w-64"
+                            placeholder="Cari anggota atau ID koperasi..." type="text" />
+                    </div>
+                    <button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 relative">
+                        <span class="material-symbols-outlined text-slate-600 dark:text-slate-400">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full ring-2 ring-white dark:ring-slate-900"></span>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
+                        onclick="document.documentElement.classList.toggle('dark')">
+                        <span class="material-symbols-outlined text-slate-600 dark:text-slate-400">dark_mode</span>
+                    </button>
+                </div>
+            </header>
+            <div class="grid grid-cols-4 gap-6 mb-8">
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-4">
+                        <div
+                            class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">payments</span>
+                        </div>
+                        <span
+                            class="text-xs font-medium text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">+12.5%</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Total Distribusi</p>
+                    <h3 class="text-2xl font-bold mt-1">Rp 12.450.000.000</h3>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-4">
+                        <div
+                            class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">storefront</span>
+                        </div>
+                        <span
+                            class="text-xs font-medium text-slate-500 dark:text-slate-400 px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded">8,421
+                            Total</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Koperasi Aktif</p>
+                    <h3 class="text-2xl font-bold mt-1">7,124</h3>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-4">
+                        <div
+                            class="w-10 h-10 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">warning</span>
+                        </div>
+                        <span
+                            class="text-xs font-medium text-red-600 dark:text-red-400 px-2 py-1 bg-red-50 dark:bg-red-900/20 rounded">Critical</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Deteksi Anomali</p>
+                    <h3 class="text-2xl font-bold mt-1">14 Alerts</h3>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-4">
+                        <div
+                            class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">person_check</span>
+                        </div>
+                        <span
+                            class="text-xs font-medium text-green-600 dark:text-green-400 px-2 py-1 bg-green-50 dark:bg-green-900/20 rounded">Verifying</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Anggota Nasional</p>
+                    <h3 class="text-2xl font-bold mt-1">1,204,550</h3>
+                </div>
+            </div>
+            <div
+                class="mb-8 p-4 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/30 rounded-xl flex items-center gap-4">
+                <div class="bg-red-100 dark:bg-red-900/40 p-2 rounded-full">
+                    <span class="material-symbols-outlined text-red-600 dark:text-red-400">report_problem</span>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-sm font-semibold text-red-800 dark:text-red-300">Peringatan Audit Nasional: Pola penarikan tidak biasa di kluster Jawa Barat.</h4>
+                    <p class="text-xs text-red-600 dark:text-red-400/80">Sistem otomatis mendeteksi lonjakan 300% dalam transaksi penarikan di 5 koperasi di Kabupaten Bandung sejak pukul 08:00.</p>
+                </div>
+                <button class="text-sm font-semibold text-red-700 dark:text-red-400 hover:underline">Lihat
+                    Detail</button>
+            </div>
+            <div
+                class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold">Pemantauan Manajer & Agen Koperasi</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Menampilkan performa distribusi aktif di seluruh agen nasional</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="flex items-center gap-2 px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-700">
+                            <span class="material-symbols-outlined text-sm">filter_list</span> Filter
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-700">
+                            <span class="material-symbols-outlined text-sm">download</span> Ekspor Laporan
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-700/50">
+                                <th
+                                    class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
+                                    Nama Agen</th>
+                                <th
+                                    class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
+                                    ID / Provinsi</th>
+                                <th
+                                    class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
+                                    Total Distribusi</th>
+                                <th
+                                    class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
+                                    Anggota Dilayani</th>
+                                <th
+                                    class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
+                                    Status Audit</th>
+                                <th
+                                    class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase text-right">
+                                    Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">
+                                            AB</div>
+                                        <div>
+                                            <p class="text-sm font-semibold">Agus Budiman</p>
+                                            <p class="text-[11px] text-slate-500">Manajer Senior</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-medium">KP-99823</p>
+                                    <p class="text-[11px] text-slate-500">Jawa Barat</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-semibold">Rp 450.230.000</p>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full mt-2">
+                                        <div class="bg-primary h-1 rounded-full w-3/4"></div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-sm">
+                                    1,240 <span class="text-slate-400">/ 1,500</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[10px] font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+                                        <span class="w-1 h-1 bg-green-500 rounded-full"></span> TERVERIFIKASI
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button
+                                        class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">visibility</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">
+                                            SM</div>
+                                        <div>
+                                            <p class="text-sm font-semibold">Siti Maimunah</p>
+                                            <p class="text-[11px] text-slate-500">Agen Utama</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-medium">KP-88211</p>
+                                    <p class="text-[11px] text-slate-500">Jawa Tengah</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-semibold">Rp 320.100.000</p>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full mt-2">
+                                        <div class="bg-primary h-1 rounded-full w-1/2"></div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-sm">
+                                    890 <span class="text-slate-400">/ 1,000</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400">
+                                        <span class="w-1 h-1 bg-amber-500 rounded-full"></span> TERTUNDA
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button
+                                        class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">visibility</button>
+                                </td>
+                            </tr>
+                            <tr
+                                class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors bg-red-50/20 dark:bg-red-900/5">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">
+                                            RT</div>
+                                        <div>
+                                            <p class="text-sm font-semibold">Randi Tomy</p>
+                                            <p class="text-[11px] text-slate-500">Agen</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-medium">KP-12334</p>
+                                    <p class="text-[11px] text-slate-500">Sumatera Utara</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-semibold text-red-600">Rp 1.120.000.000</p>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full mt-2">
+                                        <div class="bg-red-500 h-1 rounded-full w-full"></div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-sm">
+                                    2,450 <span class="text-slate-400">/ 2,500</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[10px] font-bold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400">
+                                        <span class="w-1 h-1 bg-red-500 rounded-full"></span> ANOMALI
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button
+                                        class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">visibility</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">
+                                            EK</div>
+                                        <div>
+                                            <p class="text-sm font-semibold">Eka Kusuma</p>
+                                            <p class="text-[11px] text-slate-500">Manajer</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-medium">KP-44231</p>
+                                    <p class="text-[11px] text-slate-500">Bali</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-semibold">Rp 180.500.000</p>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full mt-2">
+                                        <div class="bg-primary h-1 rounded-full w-1/4"></div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-sm">
+                                    412 <span class="text-slate-400">/ 500</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[10px] font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+                                        <span class="w-1 h-1 bg-green-500 rounded-full"></span> TERVERIFIKASI
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button
+                                        class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">visibility</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div
+                    class="p-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs text-slate-500">
+                    <p>Menampilkan 1-10 dari 7.124 Koperasi</p>
+                    <div class="flex gap-2">
+                        <button
+                            class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50"
+                            disabled="">Sebelumnya</button>
+                        <button class="px-3 py-1 bg-primary text-white rounded">1</button>
+                        <button
+                            class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-700">2</button>
+                        <button
+                            class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-700">3</button>
+                        <button
+                            class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-700">Selanjutnya</button>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-6 mt-8">
+                <div
+                    class="col-span-1 bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold mb-4">Log Audit Terbaru</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-3">
+                            <div class="w-1 h-auto bg-blue-500 rounded-full"></div>
+                            <div>
+                                <p class="text-xs font-semibold">Reset Kredensial Manajer</p>
+                                <p class="text-[10px] text-slate-500 mb-1">KP-99823 • 2 menit yang lalu</p>
+                                <p class="text-[11px]">Sistem mereset kata sandi untuk Agen Agus B. melalui terminal aman.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-1 h-auto bg-green-500 rounded-full"></div>
+                            <div>
+                                <p class="text-xs font-semibold">Persetujuan Pencairan Massal</p>
+                                <p class="text-[10px] text-slate-500 mb-1">Nasional • 45 menit yang lalu</p>
+                                <p class="text-[11px]">Rp 2.4B dirilis ke kluster regional Jawa Timur.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-1 h-auto bg-red-500 rounded-full"></div>
+                            <div>
+                                <p class="text-xs font-semibold">Transaksi Ditandai</p>
+                                <p class="text-[10px] text-slate-500 mb-1">KP-12334 • 1 jam yang lalu</p>
+                                <p class="text-[11px]">Beberapa transaksi melebihi batas Rp 10M di Sumatera.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full mt-6 py-2 text-xs font-semibold text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                        Lihat Riwayat Audit Lengkap
+                    </button>
+                </div>
+                <div
+                    class="col-span-2 bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold">Pencarian &amp; Distribusi Anggota Nasional</h3>
+                        <select class="text-xs bg-slate-50 dark:bg-slate-700 border-none rounded-lg focus:ring-primary">
+                            <option>30 Hari Terakhir</option>
+                            <option>90 Hari Terakhir</option>
+                            <option>Tampilan Tahunan</option>
+                        </select>
+                    </div>
+                    <div
+                        class="h-48 bg-slate-100 dark:bg-slate-900/50 rounded-lg flex items-center justify-center border-2 border-dashed border-slate-200 dark:border-slate-700">
+                        <div class="text-center">
+                            <span
+                                class="material-symbols-outlined text-slate-300 dark:text-slate-600 text-5xl">map</span>
+                            <p class="text-xs text-slate-400 mt-2 italic">Visualisasi Peta Panas Distribusi Regional
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mt-6">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-700/30 rounded-lg">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase">Provinsi Teratas</p>
+                            <p class="text-sm font-bold mt-1">Jawa Barat</p>
+                            <p class="text-[10px] text-green-600 mt-0.5">+4.2% Pertumbuhan</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-700/30 rounded-lg">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase">Avg Member Balance</p>
+                            <p class="text-sm font-bold mt-1">Rp 1.450.000</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">National Median</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-700/30 rounded-lg">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase">Verified ID Rate</p>
+                            <p class="text-sm font-bold mt-1">98.2%</p>
+                            <p class="text-[10px] text-blue-600 mt-0.5">Biometric Enabled</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        // Hide loading screen when page is ready
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 300);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

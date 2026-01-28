@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Riwayat Bantuan - Koperasi Desa Merah Putih</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style type="text/tailwindcss">
+        :root {
+            --primary: #E11D48;
+            --background-light: #F8FAFC;
+            --background-dark: #0F172A;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#E11D48",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300">    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-background-light dark:bg-background-dark flex items-center justify-center z-50 transition-opacity duration-300">
+        <div class="text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-white dark:bg-slate-800 shadow-xl shadow-red-100 dark:shadow-none mb-6">
+                <div class="relative w-12 h-12">
+                    <div class="absolute inset-0 bg-primary rounded-lg rotate-45 opacity-20 animate-pulse"></div>
+                    <div class="absolute inset-2 bg-primary rounded-md flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    </div>
+                </div>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Memuat...</h2>
+            <p class="text-slate-500 dark:text-slate-400">Mohon tunggu sebentar</p>
+        </div>
+    </div>
+    <div class="flex min-h-screen">
+        <aside
+            class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hidden lg:flex flex-col fixed h-full z-20">
+            <div class="p-6">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-xl">
+                        K</div>
+                    <div>
+                        <h1 class="font-bold text-sm leading-tight">Koperasi Desa</h1>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Merah Putih</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 space-y-1">
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all"
+                    href="/member/index.html">
+                    <span class="material-symbols-outlined">grid_view</span>
+                    Dasbor
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all"
+                    href="/member/tabungan.html">
+                    <span class="material-symbols-outlined">account_balance_wallet</span>
+                    Tabungan Saya
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-xl font-medium" href="/member/riwayat.html">
+                    <span class="material-symbols-outlined">history</span>
+                    Riwayat Bantuan
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all"
+                    href="/member/laporan.html">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    Laporan
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all"
+                    href="https://bama.indonesiacore.com" target="_blank">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    Toko Online
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 group cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-600/50 transition-colors" onclick="window.location.href='/profile.html'">
+                    <img alt="Member Profile" class="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwqOqFiqVkMAtPChePqNUayoZeG-r_FZy-2oPr8BguJENPMmahLNDi4CmduxVmEkhmYR0vMSBw1byXmRErSLoCJ6vLfo_xdA4gy4io0_yidDgpVWT0bMDh1YY_JIJVopR9Lxz1lSu_TR3zaSO83XWLnqXbW0Bgf8HuKsUQHuy6PV-Jg2K5c7mqdYoVohIkSGuHDF0r4Fu_pfxjZiflCItYiOMJ8rnEZpFwA4x01s2jjWXTkDfts1UVV_Wc9aQ5SXVAe-54yLzFyxM" />
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold truncate">Rellart</p>
+                        <p class="text-[10px] text-slate-500">Anggota</p>
+                    </div>
+                    <button class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-500/50 transition-colors opacity-0 group-hover:opacity-100" onclick="event.stopPropagation(); if(confirm('Apakah Anda yakin ingin logout?')) { window.location.href='/index.html'; }" title="Logout">
+                        <span class="material-symbols-outlined text-lg text-slate-500 dark:text-slate-400">logout</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <main class="flex-1 lg:ml-64">
+            <header
+                class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-4">
+                    <button class="lg:hidden p-2 text-slate-500"><span
+                            class="material-symbols-outlined">menu</span></button>
+                    <div>
+                        <h2 class="text-lg font-semibold text-slate-800 dark:text-slate-100">Riwayat Bantuan</h2>
+                        <p class="text-xs text-slate-500">Pantau penyaluran bantuan pemerintah Anda secara transparan
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
+                        id="themeToggle">
+                        <span class="material-symbols-outlined">dark_mode</span>
+                    </button>
+                    <div class="w-px h-6 bg-slate-200 dark:bg-slate-800 mx-1"></div>
+                    <div class="flex items-center gap-3 pl-1">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-sm font-medium">Rellart</p>
+                            <p class="text-[10px] text-slate-500">Anggota Premium</p>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-rose-400 flex items-center justify-center text-white font-bold shadow-sm">
+                            R</div>
+                    </div>
+                </div>
+            </header>
+            <div class="p-6 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 relative overflow-hidden group">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="p-3 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-xl">
+                                <span class="material-symbols-outlined">card_giftcard</span>
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Total Bantuan
+                            Diterima</p>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-4">Rp 4.250.000</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[10px] font-semibold text-slate-500 uppercase">
+                                <span>Target Penyaluran 2024</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full w-[85%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 relative overflow-hidden group">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="p-3 bg-blue-50 dark:bg-blue-900/30 text-blue-600 rounded-xl">
+                                <span class="material-symbols-outlined">pending_actions</span>
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Sisa Hak Bantuan
+                        </p>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-4">Rp 750.000</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[10px] font-semibold text-slate-500 uppercase">
+                                <span>Kuota Tersisa</span>
+                                <span>15%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-blue-500 h-full w-[15%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <section>
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <div
+                            class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-lg font-bold">Detail Riwayat Penyaluran</h3>
+                                <p class="text-xs text-slate-500">Daftar bantuan yang telah diproses dan diterima</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="relative">
+                                    <input
+                                        class="pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-sm w-full sm:w-64 focus:ring-1 focus:ring-primary"
+                                        placeholder="Cari program bantuan..." type="text" />
+                                    <span
+                                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+                                </div>
+                                <button
+                                    class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors text-xs font-medium border border-slate-200 dark:border-slate-700">
+                                    <span class="material-symbols-outlined text-sm">calendar_today</span>
+                                    Filter Tanggal
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr
+                                        class="text-[10px] text-slate-500 uppercase tracking-widest bg-slate-50/50 dark:bg-slate-800/30">
+                                        <th class="px-6 py-4 font-bold">Tanggal</th>
+                                        <th class="px-6 py-4 font-bold">Nama Program</th>
+                                        <th class="px-6 py-4 font-bold">Jenis Bantuan</th>
+                                        <th class="px-6 py-4 font-bold text-right">Nominal/Jumlah</th>
+                                        <th class="px-6 py-4 font-bold text-center">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+                                        <td class="px-6 py-4 text-xs text-slate-500">10 Sep 2024</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div
+                                                    class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 flex items-center justify-center">
+                                                    <span class="material-symbols-outlined text-sm">payments</span>
+                                                </div>
+                                                <span class="text-sm font-medium">BLT Dana Desa - Tahap 3</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span
+                                                class="text-xs px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded">Tunai</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right">
+                                            <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Rp
+                                                300.000</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-center">
+                                            <span
+                                                class="text-[10px] font-bold px-2 py-1 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-full">DITERIMA</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+                                        <td class="px-6 py-4 text-xs text-slate-500">02 Sep 2024</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div
+                                                    class="w-8 h-8 rounded-lg bg-orange-50 dark:bg-orange-900/20 text-orange-600 flex items-center justify-center">
+                                                    <span class="material-symbols-outlined text-sm">shopping_bag</span>
+                                                </div>
+                                                <span class="text-sm font-medium">Bantuan Pangan Non-Tunai</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span
+                                                class="text-xs px-2 py-1 bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 rounded">Sembako</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right">
+                                            <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">1
+                                                Paket Beras+Telur</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-center">
+                                            <span
+                                                class="text-[10px] font-bold px-2 py-1 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-full">DITERIMA</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+                                        <td class="px-6 py-4 text-xs text-slate-500">28 Agu 2024</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div
+                                                    class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 flex items-center justify-center">
+                                                    <span class="material-symbols-outlined text-sm">school</span>
+                                                </div>
+                                                <span class="text-sm font-medium">Beasiswa Anak Sekolah Juara</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span
+                                                class="text-xs px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded">Tunai</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right">
+                                            <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Rp
+                                                1.500.000</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-center">
+                                            <span
+                                                class="text-[10px] font-bold px-2 py-1 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-full">DITERIMA</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+                                        <td class="px-6 py-4 text-xs text-slate-500">15 Agu 2024</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div
+                                                    class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-900/20 text-rose-600 flex items-center justify-center">
+                                                    <span
+                                                        class="material-symbols-outlined text-sm">health_and_safety</span>
+                                                </div>
+                                                <span class="text-sm font-medium">Subsidi Layanan Kesehatan Desa</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span
+                                                class="text-xs px-2 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded">Voucher</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right">
+                                            <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Rp
+                                                200.000</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-center">
+                                            <span
+                                                class="text-[10px] font-bold px-2 py-1 bg-amber-50 dark:bg-amber-900/30 text-amber-600 rounded-full uppercase">Proses</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+                                        <td class="px-6 py-4 text-xs text-slate-500">01 Agu 2024</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div
+                                                    class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 flex items-center justify-center">
+                                                    <span class="material-symbols-outlined text-sm">payments</span>
+                                                </div>
+                                                <span class="text-sm font-medium">BLT Dana Desa - Tahap 2</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span
+                                                class="text-xs px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded">Tunai</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right">
+                                            <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Rp
+                                                300.000</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-center">
+                                            <span
+                                                class="text-[10px] font-bold px-2 py-1 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-full">DITERIMA</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div
+                            class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-medium">Menampilkan 5 dari 12 riwayat
+                                bantuan</span>
+                            <div class="flex gap-2">
+                                <button
+                                    class="p-2 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50"
+                                    disabled="">
+                                    <span class="material-symbols-outlined text-sm leading-none">chevron_left</span>
+                                </button>
+                                <button
+                                    class="p-2 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">
+                                    <span class="material-symbols-outlined text-sm leading-none">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            updateToggleIcon(true);
+        } else {
+            html.classList.remove('dark');
+            updateToggleIcon(false);
+        }
+        themeToggleBtn.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateToggleIcon(false);
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateToggleIcon(true);
+            }
+        });
+        function updateToggleIcon(isDark) {
+            const icon = themeToggleBtn.querySelector('.material-symbols-outlined');
+            icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        }
+    </script>
+
+    <script>
+        // Hide loading screen when page is ready
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 300);
+            }
+        });
+    </script></body>
+
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login | Koperasi Desa Merah Putih</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#EF4444", // Merah Putih - focusing on a vibrant but professional red
+                        secondary: "#3B82F6",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        display: ["'Plus Jakarta Sans'", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .pastel-gradient {
+            background: radial-gradient(circle at top left, rgba(254, 243, 199, 0.5), transparent 40%),
+                radial-gradient(circle at top right, rgba(219, 234, 254, 0.5), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(209, 250, 229, 0.5), transparent 40%);
+        }
+
+        .dark .pastel-gradient {
+            background: radial-gradient(circle at top left, rgba(120, 113, 108, 0.1), transparent 40%),
+                radial-gradient(circle at top right, rgba(30, 41, 59, 0.1), transparent 40%);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen flex items-center justify-center p-6 pastel-gradient transition-colors duration-300">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-background-light dark:bg-background-dark flex items-center justify-center z-50 transition-opacity duration-300">
+        <div class="text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-white dark:bg-slate-800 shadow-xl shadow-red-100 dark:shadow-none mb-6">
+                <div class="relative w-12 h-12">
+                    <div class="absolute inset-0 bg-primary rounded-lg rotate-45 opacity-20 animate-pulse"></div>
+                    <div class="absolute inset-2 bg-primary rounded-md flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    </div>
+                </div>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Memuat...</h2>
+            <p class="text-slate-500 dark:text-slate-400">Mohon tunggu sebentar</p>
+        </div>
+    </div>
+    <button
+        class="fixed top-6 right-6 p-2 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:scale-110 transition-transform"
+        onclick="document.documentElement.classList.toggle('dark')">
+        <span class="material-icons-outlined block dark:hidden">dark_mode</span>
+        <span class="material-icons-outlined hidden dark:block">light_mode</span>
+    </button>
+    <div class="w-full max-w-md">
+        <div class="text-center mb-10">
+            <div
+                class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-white dark:bg-slate-800 shadow-xl shadow-red-100 dark:shadow-none mb-6 group transition-all duration-300 hover:rotate-3">
+                <div class="relative w-12 h-12">
+                    <div
+                        class="absolute inset-0 bg-primary rounded-lg rotate-45 opacity-20 group-hover:rotate-90 transition-transform">
+                    </div>
+                    <div class="absolute inset-2 bg-primary rounded-md flex items-center justify-center">
+                        <span class="material-icons-outlined text-white text-2xl">account_balance</span>
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Koperasi Desa Merah Putih</h1>
+            <p class="text-slate-500 dark:text-slate-400">Integrated Dashboard for a Better Community</p>
+        </div>
+        <div
+            class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white dark:border-slate-700 rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-none p-8 md:p-10">
+            <form action="#" class="space-y-6" method="POST">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2"
+                        for="nik">NIK</label>
+                    <div class="relative group">
+                        <div
+                            class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
+                            <span class="material-icons-outlined text-xl">alternate_email</span>
+                        </div>
+                        <input
+                            class="block w-full pl-12 pr-4 py-3.5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                            id="nik" name="nik" placeholder="Masukkan NIK Anda" required="" type="text" />
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300"
+                            for="password">Kata Sandi</label>
+                        <a class="text-xs font-medium text-primary hover:underline" href="/forgot.html">Lupa kata sandi?</a>
+                    </div>
+                    <div class="relative group">
+                        <div
+                            class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
+                            <span class="material-icons-outlined text-xl">lock_open</span>
+                        </div>
+                        <input
+                            class="block w-full pl-12 pr-4 py-3.5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                            id="password" name="password" placeholder="••••••••" required="" type="password" />
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <input
+                        class="h-4 w-4 text-primary focus:ring-primary border-slate-300 dark:border-slate-600 rounded cursor-pointer"
+                        id="remember-me" name="remember-me" type="checkbox" />
+                    <label class="ml-2 block text-sm text-slate-600 dark:text-slate-400 cursor-pointer"
+                        for="remember-me">
+                        Ingat saya
+                    </label>
+                </div>
+                <button
+                    class="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-2xl shadow-lg shadow-red-200 dark:shadow-none text-base font-bold text-white bg-primary hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-red-500/30 active:scale-[0.98] transition-all"
+                    type="submit">
+                    Masuk
+                    <span class="material-icons-outlined ml-2 text-xl">arrow_forward</span>
+                </button>
+            </form>
+            <div class="mt-8 pt-8 border-t border-slate-100 dark:border-slate-700 text-center">
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Baru di portal?
+                    <a class="font-bold text-primary hover:underline" href="#">Hubungi Administrator</a>
+                </p>
+            </div>
+        </div>
+        <div class="mt-8 flex flex-wrap justify-center gap-4 text-xs text-slate-400 dark:text-slate-500 font-medium">
+            <div
+                class="flex items-center gap-1.5 px-3 py-1.5 bg-white/50 dark:bg-slate-800/50 rounded-full border border-slate-100 dark:border-slate-700">
+                <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                System Operational
+            </div>
+            <div
+                class="flex items-center gap-1.5 px-3 py-1.5 bg-white/50 dark:bg-slate-800/50 rounded-full border border-slate-100 dark:border-slate-700">
+                <span class="material-icons-outlined text-xs">verified_user</span>
+                Secure 256-bit AES
+            </div>
+            <div
+                class="flex items-center gap-1.5 px-3 py-1.5 bg-white/50 dark:bg-slate-800/50 rounded-full border border-slate-100 dark:border-slate-700">
+                <span class="material-icons-outlined text-xs">language</span>
+                v2.4.0
+            </div>
+        </div>
+        <div class="mt-6 max-w-md mx-auto">
+            <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-sm border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-4">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3 text-center">🔐 Demo Login Credentials</h3>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between items-center py-1.5 px-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
+                        <span class="font-medium text-slate-600 dark:text-slate-400">Anggota:</span>
+                        <code class="bg-slate-200 dark:bg-slate-600 px-2 py-0.5 rounded text-slate-800 dark:text-slate-200 font-mono">anggota1</code>
+                    </div>
+                    <div class="flex justify-between items-center py-1.5 px-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
+                        <span class="font-medium text-slate-600 dark:text-slate-400">Staff:</span>
+                        <code class="bg-slate-200 dark:bg-slate-600 px-2 py-0.5 rounded text-slate-800 dark:text-slate-200 font-mono">staff1</code>
+                    </div>
+                    <div class="flex justify-between items-center py-1.5 px-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
+                        <span class="font-medium text-slate-600 dark:text-slate-400">Kementrian:</span>
+                        <code class="bg-slate-200 dark:bg-slate-600 px-2 py-0.5 rounded text-slate-800 dark:text-slate-200 font-mono">kementrian1</code>
+                    </div>
+                </div>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center mt-3 italic">
+                    Kata sandi bebas • Gunakan NIK di atas untuk testing
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="fixed bottom-0 left-0 w-full h-1 bg-linear-to-r from-yellow-200 via-primary to-blue-200 opacity-50">
+    </div>
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('nik').value.trim();
+            const button = document.querySelector('button[type="submit"]');
+            button.disabled = true;
+            button.innerHTML = 'Memuat... <svg class="inline ml-2 w-5 h-5 text-white animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+            
+            setTimeout(() => {
+                if (username === 'anggota1') {
+                    window.location.href = 'member/index.html';
+                } else if (username === 'staff1') {
+                    window.location.href = 'staff/index.html';
+                } else if (username === 'kementrian1') {
+                    window.location.href = 'kementrian/index.html';
+                } else {
+                    alert('NIK tidak dikenali. Silakan coba lagi.');
+                    button.disabled = false;
+                    button.innerHTML = 'Masuk <span class="material-icons-outlined ml-2 text-xl">arrow_forward</span>';
+                }
+            }, 1500); // 1.5 second loading effect
+        });
+
+        // Hide loading screen when page is ready
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 300);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
